@@ -214,7 +214,7 @@ code: |
 ---
 reconsider: True
 code: |
-  current_check = which_video(user_path)
+  pick_persona = which_video(user_path)
 ---
 id: welcome
 question: |
@@ -232,9 +232,9 @@ subquestion: |
 
   This program has videos with information about making a Power of Attorney for Health Care. You do not have to watch them, but you may find them helpful.
 
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE 7qy101TRdiI]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE GR9t6ygX13g]
   % else:
   [YOUTUBE h2ZGl568xHo]
@@ -302,9 +302,9 @@ question: |
 subquestion: |
   A Power of Attorney for Health Care is a form that lets you choose a person you trust to make health care decisions for you. The person you choose will be able to make health care decisions for you when you can't make decisions for yourself. This written form is often called an "advance directive."
 
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE T5bWcRNKZIc]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE r8r3V8gFqo4]
   % else:
   [YOUTUBE Xs7brWqOcK8]
@@ -340,9 +340,9 @@ template: video_who_agent
 subject: |
   **Video: Who should I select as my agent?**
 content: |
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE s7aUF4HKIzk]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE zpJhrzaSRGA]
   % else:
   [YOUTUBE RZm4KAS8CtY]
@@ -836,9 +836,9 @@ content: |
   % if get_language() == "es":
   [YOUTUBE ztiRHBkDYSg]
   % else:
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE nKyck6-_OAM]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE 65BgeawonKg]
   % else:
   [YOUTUBE kaobW4v0wnA]
@@ -962,9 +962,9 @@ content: |
   % if get_language() == "es":
   [YOUTUBE 8ttJ_YzzCkc]
   % else:  
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE vb2lv4wQjho]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE -TbZPQbf5GY]
   % else:
   [YOUTUBE LAW4i_wSREM]
@@ -1428,9 +1428,9 @@ template: video_cooling
 subject: |
   **Video: What is this 30-day cooling off period?**
 content: |
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE fY4qfjzhERM]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE fY4qfjzhERM]
   % else:
   [YOUTUBE fY4qfjzhERM]
@@ -2003,9 +2003,9 @@ question: |
 subquestion: |
   Your forms are ready. View and download your forms below. Click **:edit: Make changes** to fix any mistakes.
 
-  % if current_check == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE NE0faXuz5v4]
-  % elif current_check == "Frederico" or current_check == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE g5Vdv0hWJ6g]
   % else:
   [YOUTUBE F2QbdrhcZ0g]
