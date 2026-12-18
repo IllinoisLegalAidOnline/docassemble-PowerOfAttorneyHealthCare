@@ -240,7 +240,7 @@ subquestion: |
   [YOUTUBE h2ZGl568xHo]
   % endif
   
-  To learn more, read ILAO's article on [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/node/31871).
+  To learn more, read ILAO's article on [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871).
 field: sees_nav_bar
 css: |
   <style>
@@ -290,7 +290,7 @@ subquestion: |
     
     After the form is signed, you will want to give copies of the power of attorney to your agent as well as your health care providers. Your forms will include instructions with more information.
     
-    To learn more, read ILAO's article on [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/node/31871). 
+    To learn more, read ILAO's article on [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871). 
     
     If you would like to know more about planning for disability or end of life care, you can review ILAO and CDEL's guide to the [**Power of Planning**](${ preview.url_for() }).
 ---
@@ -334,7 +334,7 @@ subquestion: |
 
    **Note:** If you can communicate and understand your choices, you are the decision maker.
 
-  To learn more, read ILAO's article about [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/node/31871).
+  To learn more, read ILAO's article about [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871).
 ---
 template: video_who_agent
 subject: |
@@ -1381,13 +1381,13 @@ subquestion: |
   % if for_yourself == True:
   You can change your mind and end your Power of Attorney for Health Care at any time. This is called revocation.
 
-  Revocation means that you stop allowing ${agent.name_full()} to make decisions for you. To learn more, read ILAO's article on [**revoking or ending a Power of Attorney**](https://www.illinoislegalaid.org/node/31866).
+  Revocation means that you stop allowing ${agent.name_full()} to make decisions for you. To learn more, read ILAO's article on [**revoking or ending a power of attorney**](https://www.illinoislegalaid.org/node/31866).
 
   You can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % else:
   ${principal.name_full()} can change their mind and end their Power of Attorney for Health Care at any time. This is called revocation.
 
-  Revocation means that ${principal.name_full()} stops allowing ${agent.name_full()} to make decisions for them. To learn more, read ILAO's article on [**revoking or ending a Power of Attorney**](https://www.illinoislegalaid.org/node/31866). 
+  Revocation means that ${principal.name_full()} stops allowing ${agent.name_full()} to make decisions for them. To learn more, read ILAO's article on [**revoking or ending a power of attorney**](https://www.illinoislegalaid.org/node/31866). 
 
   ${principal.name_full()} can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % endif
