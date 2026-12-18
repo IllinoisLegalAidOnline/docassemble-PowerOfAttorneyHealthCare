@@ -191,13 +191,30 @@ code: |
     snapshot_path = url_args['from']
   else:
     snapshot_path = "random"
-    random_path = random.randint(1, 3)
-    if random_path == 1:
-      user_path = "Federico"
-    elif random_path == 2:
-      user_path = "Lisa"
-    else:
-      user_path = "Shirley"
+    user_path = "random"
+    #random_path = random.randint(1, 3)
+    #if random_path == 1:
+    #  user_path = "Federico"
+    #elif random_path == 2:
+    #  user_path = "Lisa"
+    #else:
+    #  user_path = "Shirley"
+---
+code: |
+ def which_video(user_path):
+   if user_path == "random":
+     random_num = random.randint(1, 3)
+     if random_num == 1:
+       return "Federico"
+     elif random_num == 2:
+       return "Lisa"
+     else:
+       return "Shirley"
+   return user_path
+---
+reconsider: True
+code: |
+  pick_persona = which_video(user_path)
 ---
 id: welcome
 question: |
@@ -215,15 +232,15 @@ subquestion: |
 
   This program has videos with information about making a Power of Attorney for Health Care. You do not have to watch them, but you may find them helpful.
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE 7qy101TRdiI]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE GR9t6ygX13g]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE h2ZGl568xHo]
   % endif
   
-  To learn more, read ILAO's article about [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/legal-information/setting-power-attorney-healthcare).
+  To learn more, read ILAO's article on [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871).
 field: sees_nav_bar
 css: |
   <style>
@@ -273,7 +290,7 @@ subquestion: |
     
     After the form is signed, you will want to give copies of the power of attorney to your agent as well as your health care providers. Your forms will include instructions with more information.
     
-    To learn more, read ILAO's article about [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/legal-information/setting-power-attorney-healthcare). 
+    To learn more, read ILAO's article on [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871). 
     
     If you would like to know more about planning for disability or end of life care, you can review ILAO and CDEL's guide to the [**Power of Planning**](${ preview.url_for() }).
 ---
@@ -285,11 +302,11 @@ question: |
 subquestion: |
   A Power of Attorney for Health Care is a form that lets you choose a person you trust to make health care decisions for you. The person you choose will be able to make health care decisions for you when you can't make decisions for yourself. This written form is often called an "advance directive."
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE T5bWcRNKZIc]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE r8r3V8gFqo4]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE Xs7brWqOcK8]
   % endif
   
@@ -317,17 +334,17 @@ subquestion: |
 
    **Note:** If you can communicate and understand your choices, you are the decision maker.
 
-  To learn more, read ILAO's article about [**Power of Attorney for Health Care basics**](https://www.illinoislegalaid.org/legal-information/setting-power-attorney-healthcare).
+  To learn more, read ILAO's article about [**power of attorney for health care basics**](https://www.illinoislegalaid.org/node/31871).
 ---
 template: video_who_agent
 subject: |
   **Video: Who should I select as my agent?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE s7aUF4HKIzk]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE zpJhrzaSRGA]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE RZm4KAS8CtY]
   % endif
 ---
@@ -819,11 +836,11 @@ content: |
   % if get_language() == "es":
   [YOUTUBE ztiRHBkDYSg]
   % else:
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE nKyck6-_OAM]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE 65BgeawonKg]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE kaobW4v0wnA]
   % endif
   % endif
@@ -945,11 +962,11 @@ content: |
   % if get_language() == "es":
   [YOUTUBE 8ttJ_YzzCkc]
   % else:  
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE vb2lv4wQjho]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE -TbZPQbf5GY]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE LAW4i_wSREM]
   % endif
   % endif
@@ -1364,15 +1381,15 @@ subquestion: |
   % if for_yourself == True:
   You can change your mind and end your Power of Attorney for Health Care at any time. This is called revocation.
 
-  Revocation means that you stop allowing ${agent.name_full()} to make decisions for you. To learn more, read ILAO's article on [**ending a Power of Attorney**](https://www.illinoislegalaid.org/legal-information/ending-power-attorney-0).
+  Revocation means that you stop allowing ${agent.name_full()} to make decisions for you. To learn more, read ILAO's article on [**revoking or ending a power of attorney**](https://www.illinoislegalaid.org/node/31866).
 
-  You can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of Attorney Revocation Easy Form**](https://www.illinoislegalaid.org/legal-information/power-attorney-revocation).
+  You can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % else:
   ${principal.name_full()} can change their mind and end their Power of Attorney for Health Care at any time. This is called revocation.
 
-  Revocation means that ${principal.name_full()} stops allowing ${agent.name_full()} to make decisions for them. To learn more, read ILAO's article on [**ending a Power of Attorney**](https://www.illinoislegalaid.org/legal-information/ending-power-attorney-0). 
+  Revocation means that ${principal.name_full()} stops allowing ${agent.name_full()} to make decisions for them. To learn more, read ILAO's article on [**revoking or ending a power of attorney**](https://www.illinoislegalaid.org/node/31866). 
 
-  ${principal.name_full()} can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of Attorney Revocation Easy Form**](https://www.illinoislegalaid.org/legal-information/power-attorney-revocation).
+  ${principal.name_full()} can end a Power of Attorney by making a formal Revocation. To make a Power of Attorney Revocation, use ILAO's [**Power of attorney revocation Easy Form**](https://www.illinoislegalaid.org/node/30816).
   % endif
 ---
 id: delayed revocation
@@ -1411,11 +1428,11 @@ template: video_cooling
 subject: |
   **Video: What is this 30-day cooling off period?**
 content: |
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE fY4qfjzhERM]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE fY4qfjzhERM]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE fY4qfjzhERM]
   % endif
 ---
@@ -1986,11 +2003,11 @@ question: |
 subquestion: |
   Your forms are ready. View and download your forms below. Click **:edit: Make changes** to fix any mistakes.
 
-  % if user_path == "Shirley":
+  % if pick_persona == "Shirley":
   [YOUTUBE NE0faXuz5v4]
-  % elif user_path == "Frederico" or user_path == "Federico":
+  % elif pick_persona == "Federico":
   [YOUTUBE g5Vdv0hWJ6g]
-  % elif user_path == "Lisa":
+  % else:
   [YOUTUBE F2QbdrhcZ0g]
   % endif
 
